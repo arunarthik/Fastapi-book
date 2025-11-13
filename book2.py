@@ -33,7 +33,7 @@ class BookRequest(BaseModel):
                 "author": "author six",
                 "description": "excellent book",
                 "rating": 5
-
+                 
                 }
             }   
         }
@@ -61,6 +61,11 @@ async def read_book_by_id(book_id: int):
 async def read_book_by_rating(rating: int):
     books_with_rating = [book for book in BOOKS if book.rating == rating]
     return books_with_rating
+@app.put("/books/update_book/")
+async def update_book(book: BookRequest):
+    for i in range(len(BOOKS)):
+        if BOOKS[i].id == book.id:
+            BOOKS[i]=book
 
 @app.post("/create_book")
 async def create_book(book_request: BookRequest):
